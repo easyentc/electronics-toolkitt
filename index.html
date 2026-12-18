@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electronics Toolkit</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #243b53;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #0084ff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #102a43;
+}
+
+h3 {
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: bold;
+}
+
+.action {
+    background: #087cf0;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.action:hover {
+    background: #005bb5;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 15px;
+    background: #e0f2fe;
+    border-radius: 6px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.formula {
+    background: #f1f5f9;
+    padding: 12px;
+    border-left: 4px solid #087cf0;
+    margin: 12px 0;
+}
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav button {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Electronics Toolkit</h1>
+    <p>Your Complete Electronics Learning Platform</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('home',this)">Home</button>
+    <button onclick="showSection('toolkit',this)">Toolkit</button>
+    <button onclick="showSection('logic',this)">Logic Gates</button>
+    <button onclick="showSection('boolean',this)">Boolean Solver</button>
+    <button onclick="showSection('formulas',this)">Formulas</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home" class="section active">
+
+<div class="card">
+    <h2>Welcome to Electronics Toolkit</h2>
+
+    <p>
+    This application helps electronics students
+    calculate electrical parameters and understand
+    important electronics concepts.
+    </p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Ohm's Law</h3>
+<p>Calculate voltage, current and resistance.</p>
+</div>
+
+<div class="card">
+<h3>Power Calculator</h3>
+<p>Calculate electrical power.</p>
+</div>
+
+<div class="card">
+<h3>Logic Gates</h3>
+<p>Understand digital logic operations.</p>
+</div>
+
+<div class="card">
+<h3>Boolean Solver</h3>
+<p>Generate Boolean truth tables.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TOOLKIT -->
+
+<section id="toolkit" class="section">
+
+<h2>Electronics Calculators</h2>
+
+<div class="card">
+
+<h3>1. Ohm's Law Calculator</h3>
+
+<label>Voltage (V)</label>
+<input type="number" id="voltage" placeholder="Enter voltage">
+
+<label>Current (A)</label>
+<input type="number" id="current" placeholder="Enter current">
+
+<label>Resistance (Ω)</label>
+<input type="number" id="resistance" placeholder="Enter resistance">
+
+<button class="action" onclick="ohmsLaw()">Calculate</button>
+
+<div id="ohmResult" class="result">Result appears here</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>2. Electrical Power Calculator</h3>
+
+<label>Voltage (V)</label>
+<input type="number" id="pv">
+
+<label>Current (A)</label>
+<input type="number" id="pi">
+
+<button class="action" onclick="powerCalc()">Calculate Power</button>
+
+<div id="powerResult" class="result">Result appears here</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>3. Series Resistance Calculator</h3>
+
+<label>Enter resistor values (Ω)</label>
+<input id="series" placeholder="Example: 10,20,30">
+
+<button class="action" onclick="seriesCalc()">Calculate</button>
+
+<div id="seriesResult" class="result"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>4. Parallel Resistance Calculator</h3>
+
+<label>Enter resistor values (Ω)</label>
+<input id="parallel" placeholder="Example: 10,20,30">
+
+<button class="action" onclick="parallelCalc()">Calculate</button>
+
+<div id="parallelResult" class="result"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>5. Frequency Calculator</h3>
+
+<label>Time Period (seconds)</label>
+<input type="number" id="period">
+
+<button class="action" onclick="frequencyCalc()">Calculate</button>
+
+<div id="frequencyResult" class="result"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>6. Capacitor Charge Calculator</h3>
+
+<label>Capacitance (μF)</label>
+<input type="number" id="capacitance">
+
+<label>Voltage (V)</label>
+<input type="number" id="cv">
+
+<button class="action" onclick="capacitorCalc()">Calculate Charge</button>
+
+<div id="capacitorResult" class="result"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>7. Resistor Colour Code Calculator</h3>
+
+<label>First Band</label>
+<select id="band1"></select>
+
+<label>Second Band</label>
+<select id="band2"></select>
+
+<label>Multiplier Band</label>
+<select id="band3"></select>
+
+<button class="action" onclick="resistorCalc()">Calculate Resistance</button>
+
+<div id="resistorResult" class="result"></div>
+
+</div>
+
+</section>
+
+
+<!-- LOGIC GATES -->
+
+<section id="logic" class="section">
+
+<div class="card">
+
+<h2>Logic Gate Simulator</h2>
+
+<label>Select Logic Gate</label>
+
+<select id="gate">
+<option value="AND">AND</option>
+<option value="OR">OR</option>
+<option value="NOT">NOT</option>
+<option value="NAND">NAND</option>
+<option value="NOR">NOR</option>
+<option value="XOR">XOR</option>
+<option value="XNOR">XNOR</option>
+</select>
+
+<label>Input A</label>
+
+<select id="a">
+<option value="0">0</option>
+<option value="1">1</option>
+</select>
+
+<label>Input B</label>
+
+<select id="b">
+<option value="0">0</option>
+<option value="1">1</option>
+</select>
+
+<button class="action" onclick="logicCalc()">Calculate Output</button>
+
+<div id="logicResult" class="result"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Logic Gate Truth Table</h3>
+
+<table>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>AND</th>
+<th>OR</th>
+<th>XOR</th>
+</tr>
+
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- BOOLEAN SOLVER -->
+
+<section id="boolean" class="section">
+
+<div class="card">
+
+<h2>Boolean Algebra Truth Table Generator</h2>
+
+<p>Enter an expression using A, B, C and operators:</p>
+
+<div class="formula">
+AND: &nbsp; * or &amp;<br>
+OR: &nbsp; + or |<br>
+NOT: &nbsp; ! or '<br>
+Example: A*B + !C
+</div>
+
+<label>Boolean Expression</label>
+
+<input id="expression" placeholder="Example: A*B + !C">
+
+<button class="action" onclick="booleanCalc()">Generate Truth Table</button>
+
+<div id="booleanResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- FORMULAS -->
+
+<section id="formulas" class="section">
+
+<div class="card">
+
+<h2>Important Electronics Formulas</h2>
+
+<div class="formula">
+<b>Ohm's Law</b><br>
+V = I × R
+</div>
+
+<div class="formula">
+<b>Electrical Power</b><br>
+P = V × I
+</div>
+
+<div class="formula">
+<b>Series Resistance</b><br>
+R = R1 + R2 + R3
+</div>
+
+<div class="formula">
+<b>Parallel Resistance</b><br>
+1/R = 1/R1 + 1/R2 + 1/R3
+</div>
+
+<div class="formula">
+<b>Frequency</b><br>
+f = 1/T
+</div>
+
+<div class="formula">
+<b>Capacitor Charge</b><br>
+Q = C × V
+</div>
+
+<div class="formula">
+<b>Resonant Frequency</b><br>
+f = 1 / (2π√LC)
+</div>
+
+<div class="formula">
+<b>Angular Frequency</b><br>
+ω = 2πf
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<footer>
+<p>Electronics Toolkit | Learn • Calculate • Explore</p>
+<p>Created for Electronics Students</p>
+</footer>
+
+
+<script>
+
+// NAVIGATION
+
+function showSection(id,btn) {
+
+    document.querySelectorAll('.section')
+    .forEach(s => s.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button')
+    .forEach(b => b.classList.remove('active'));
+
+    btn.classList.add('active');
+
+}
+
+
+// OHM'S LAW
+
+function ohmsLaw() {
+
+    let v = document.getElementById('voltage').value;
+    let i = document.getElementById('current').value;
+    let r = document.getElementById('resistance').value;
+
+    let values = [v,i,r].filter(x => x !== '');
+
+    let result = '';
+
+    if(values.length !== 2) {
+        result = 'Enter exactly two values.';
+    }
+
+    else if(v !== '' && i !== '') {
+        if(Number(i) === 0) result = 'Current cannot be zero.';
+        else result = 'Resistance = ' + (v/i).toFixed(3) + ' Ω';
+    }
+
+    else if(v !== '' && r !== '') {
+        if(Number(r) === 0) result = 'Resistance cannot be zero.';
+        else result = 'Current = ' + (v/r).toFixed(3) + ' A';
+    }
+
+    else if(i !== '' && r !== '') {
+        result = 'Voltage = ' + (i*r).toFixed(3) + ' V';
+    }
+
+    document.getElementById('ohmResult').innerText = result;
+
+}
+
+
+// POWER
+
+function powerCalc() {
+
+    let v = Number(document.getElementById('pv').value);
+    let i = Number(document.getElementById('pi').value);
+
+    if(document.getElementById('pv').value === '' ||
+       document.getElementById('pi').value === '' ||
+       v < 0 || i < 0) {
+        powerResult.innerText = 'Enter valid non-negative values.';
+        return;
+    }
+
+    powerResult.innerText = 'Power = ' + (v*i).toFixed(3) + ' W';
+
+}
+
+
+// RESISTANCE INPUT
+
+function getValues(id) {
+
+    let text = document.getElementById(id).value.trim();
+
+    if(!text) return [];
+
+    let values = text.split(',').map(Number);
+
+    if(values.some(v => !Number.isFinite(v) || v <= 0)) {
+        return null;
+    }
+
+    return values;
+
+}
+
+
+// SERIES
+
+function seriesCalc() {
+
+    let values = getValues('series');
+
+    if(!values || values.length === 0) {
+        seriesResult.innerText = 'Enter valid positive resistor values.';
+        return;
+    }
+
+    let total = values.reduce((a,b)=>a+b,0);
+
+    seriesResult.innerText = 'Total Resistance = ' + total + ' Ω';
+
+}
+
+
+// PARALLEL
+
+function parallelCalc() {
+
+    let values = getValues('parallel');
+
+    if(!values || values.length === 0) {
+        parallelResult.innerText = 'Enter valid positive resistor values.';
+        return;
+    }
+
+    let total = 1 / values.reduce((a,b)=>a+1/b,0);
+
+    parallelResult.innerText = 'Total Resistance = ' + total.toFixed(3) + ' Ω';
+
+}
+
+
+// FREQUENCY
+
+function frequencyCalc() {
+
+    let t = Number(document.getElementById('period').value);
+
+    if(document.getElementById('period').value === '' || t <= 0) {
+        frequencyResult.innerText = 'Enter a positive time period.';
+        return;
+    }
+
+    frequencyResult.innerText = 'Frequency = ' + (1/t).toFixed(3) + ' Hz';
+
+}
+
+
+// CAPACITOR
+
+function capacitorCalc() {
+
+    let c = Number(document.getElementById('capacitance').value);
+    let v = Number(document.getElementById('cv').value);
+
+    if(document.getElementById('capacitance').value === '' ||
+       document.getElementById('cv').value === '' ||
+       c < 0 || v < 0) {
+        capacitorResult.innerText = 'Enter valid non-negative values.';
+        return;
+    }
+
+    let q = c * 1e-6 * v;
+
+    capacitorResult.innerText =
+    'Charge = ' + q.toExponential(4) + ' Coulombs';
+
+}
+
+
+// RESISTOR COLOUR CODE
+
+const colors = [
+'Black','Brown','Red','Orange','Yellow',
+'Green','Blue','Violet','Grey','White'
+];
+
+function setupColors() {
+
+    ['band1','band2','band3'].forEach(id => {
+
+        let select = document.getElementById(id);
+
+        colors.forEach((color,index) => {
+
+            let option = document.createElement('option');
+
+            option.value = index;
+            option.text = color;
+
+            select.add(option);
+
+        });
+
+    });
+
+}
+
+setupColors();
+
+function resistorCalc() {
+
+    let a = Number(band1.value);
+    let b = Number(band2.value);
+    let m = Number(band3.value);
+
+    let result = (10*a+b)*Math.pow(10,m);
+
+    resistorResult.innerText =
+    'Resistance = ' + result.toLocaleString('en-IN') + ' Ω';
+
+}
+
+
+// LOGIC GATES
+
+function logicCalc() {
+
+    let a = Number(document.getElementById('a').value);
+    let b = Number(document.getElementById('b').value);
+
+    let gate = document.getElementById('gate').value;
+
+    let result;
+
+    switch(gate) {
+
+        case 'AND': result = a & b; break;
+        case 'OR': result = a | b; break;
+        case 'NOT': result = 1-a; break;
+        case 'NAND': result = 1-(a & b); break;
+        case 'NOR': result = 1-(a | b); break;
+        case 'XOR': result = a ^ b; break;
+        case 'XNOR': result = 1-(a ^ b); break;
+
+    }
+
+    document.getElementById('logicResult').innerText =
+    'Output = ' + result;
+
+}
+
+
+// BOOLEAN EXPRESSION PARSER
+
+function booleanCalc() {
+
+    let expr = document.getElementById('expression')
+    .value.toUpperCase().replace(/\s/g,'');
+
+    let output = document.getElementById('booleanResult');
+
+    try {
+
+        if(!expr || !/^[ABC01!'+.*&|^()]+$/.test(expr)) {
+            throw Error('Invalid expression.');
+        }
+
+        let vars = [...new Set(expr.match(/[ABC]/g) || [])].sort();
+
+        if(vars.length === 0) {
+            throw Error('Enter at least one variable: A, B or C.');
+        }
+
+        if(vars.length > 3) {
+            throw Error('Maximum three variables supported.');
+        }
+
+        let rows = [];
+
+        for(let n=0; n<Math.pow(2,vars.length); n++) {
+
+            let values = {};
+
+            vars.forEach((v,i) => {
+                values[v] = (n >> (vars.length-1-i)) & 1;
+            });
+
+            let tokens = expr.match(/[ABC01]|[!'+.*&|^()]/g);
+
+            let pos = 0;
+
+            function parsePrimary() {
+
+                if(tokens[pos] === '!') {
+                    pos++;
+                    return 1-parsePrimary();
+                }
+
+                if(tokens[pos] === '(') {
+                    pos++;
+                    let value = parseOr();
+
+                    if(tokens[pos] !== ')') {
+                        throw Error('Missing closing bracket.');
+                    }
+
+                    pos++;
+                    return value;
+                }
+
+                let token = tokens[pos++];
+
+                if(token === '0' || token === '1') {
+                    return Number(token);
+                }
+
+                if(vars.includes(token)) {
+                    return values[token];
+                }
+
+                throw Error('Invalid expression.');
+            }
+
+            function parseAnd() {
+
+                let value = parsePrimary();
+
+                while(tokens[pos] === '*' || tokens[pos] === '&') {
+                    pos++;
+                    value = value & parsePrimary();
+                }
+
+                return value;
+            }
+
+            function parseXor() {
+
+                let value = parseAnd();
+
+                while(tokens[pos] === '^') {
+                    pos++;
+                    value = value ^ parseAnd();
+                }
+
+                return value;
+            }
+
+            function parseOr() {
+
+                let value = parseXor();
+
+                while(tokens[pos] === '+' || tokens[pos] === '|') {
+                    pos++;
+                    value = value | parseXor();
+                }
+
+                return value;
+            }
+
+            let result = parseOr();
+
+            if(pos !== tokens.length) {
+                throw Error('Check your operators and brackets.');
+            }
+
+            rows.push({...values, Output:result});
+
+        }
+
+        let html = '<table><tr>';
+
+        [...vars,'Output'].forEach(v => {
+            html += '<th>'+v+'</th>';
+        });
+
+        html += '</tr>';
+
+        rows.forEach(row => {
+
+            html += '<tr>';
+
+            [...vars,'Output'].forEach(v => {
+                html += '<td>'+row[v]+'</td>';
+            });
+
+            html += '</tr>';
+
+        });
+
+        html += '</table>';
+
+        output.innerHTML = html;
+
+    }
+
+    catch(error) {
+
+        output.innerText = 'Error: ' + error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
